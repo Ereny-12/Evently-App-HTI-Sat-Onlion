@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../../core/recourcese/colors_manager.dart';
+
+class BuildDropDown extends StatelessWidget {
+  const BuildDropDown({super.key, required this.label, required this.menuItems, this.selectedItem});
+  final String label;
+  final List<String> menuItems;
+  final selectedItem;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+        Text(label,
+        style: Theme.of(context).textTheme.labelMedium,),
+      SizedBox(height: 14.h,),
+      Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: ColorsManager.blue,width:1 ),
+      ),
+      child: Row(
+      children: [
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text(selectedItem,style:
+        Theme.of(context).textTheme.headlineMedium),
+      ),
+      Spacer(),
+      DropdownButton<String>(
+        dropdownColor: Theme.of(context).dividerColor,
+     style: Theme.of(context).textTheme.titleLarge,
+        underline: Container(),
+      iconEnabledColor: ColorsManager.blue,
+      items: menuItems.map((String value) {
+      return DropdownMenuItem<String>(
+      value: value,
+      child: Text(value),
+      );
+      }).toList(),
+      onChanged: (_) {},
+      ),
+      ],
+      ),
+      ),
+        ],
+      ),
+    );
+  }
+}
