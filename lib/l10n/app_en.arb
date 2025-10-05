@@ -33,5 +33,15 @@
 "event_time" : "Event Time",
 "choose_time" : "Choose Time",
 "add_event" : " Add Event",
-"event_title" : "Event Title"
+"event_title" : "Event Title",
+"all" : "All ",
+"sports" : "Sports ",
+"birthday" : "Birthday ",
+"meeting" : "Meeting ",
+"gaming" : "Gaming ",
+"eating" : "Eating ",
+"holiday" : "Holiday ",
+"exhibition" : "Exhibition ",
+"workshop" : "WorkShop ",
+"book_club" : "BookClub "
 }

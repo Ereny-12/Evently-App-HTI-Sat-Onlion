@@ -4,7 +4,9 @@ import 'package:evently_app/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../../l10n/app_localizations.dart';
 
 class Favourite extends StatelessWidget {
   const Favourite({super.key});
@@ -21,7 +23,7 @@ class Favourite extends StatelessWidget {
                 decoration: InputDecoration(
                   prefixIcon: Icon(Icons.search),
                   prefixIconColor: ColorsManager.blue,
-                  hintText: AppLocalizations.of(context)!.search_for_event,
+                  hintText: AppLocalizations.of(context)!.search_for_event ,
                   hintStyle: GoogleFonts.inter(fontSize:14.sp ,
                       fontWeight:FontWeight.bold,
                       color: ColorsManager.blue )
@@ -37,7 +39,7 @@ class Favourite extends StatelessWidget {
                  description: 'Meeting for Updating The Development Method ',
                  dateTime: DateTime.now(),
                      timeOfDay: TimeOfDay.now(),
-                            categories: CategoryModel.categoriesWithAll))
+                            categories: CategoryModel.getCategoriesWithAll(context)))
                  ),
                )],
            ),

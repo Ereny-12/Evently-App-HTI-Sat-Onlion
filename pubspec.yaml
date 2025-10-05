@@ -40,9 +40,9 @@ dependencies:
   # Add localization support
   flutter_localizations:
     sdk: flutter
-
-  # Internationalization package
   intl: any
+  provider: ^6.1.5+1
+  shared_preferences: ^2.3.3
 
 dev_dependencies:
   flutter_test:

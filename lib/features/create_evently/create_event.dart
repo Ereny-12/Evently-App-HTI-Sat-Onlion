@@ -7,8 +7,9 @@ import 'package:evently_app/core/widgets/custom_text_form_field.dart';
 import 'package:evently_app/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../l10n/app_localizations.dart';
 
 class CreateEvent extends StatelessWidget {
    CreateEvent({super.key});
@@ -33,7 +34,7 @@ class CreateEvent extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                     child: Image.asset(ImageAssets.meeting)),
                 SizedBox(height: 16.h,),
-                CustomTabBar(categories:CategoryModel.categories ,
+                CustomTabBar(categories:CategoryModel.getCategories(context) ,
                     selectedBgColor:ColorsManager.blue ,
                     selectedFgColor: ColorsManager.white,
                     unselectedBgColor: Colors.transparent,

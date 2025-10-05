@@ -1,11 +1,11 @@
 import 'package:evently_app/core/recourcese/colors_manager.dart';
 import 'package:evently_app/core/widgets/custom_tab_bar.dart';
-import 'package:evently_app/features/main_layout/home/custom_tab_item.dart';
 import 'package:evently_app/core/event_item.dart';
+import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
+
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -39,7 +39,7 @@ class _HomeTabState extends State<HomeTab> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Welcome Back",
+                            Text(AppLocalizations.of(context)!.welcome_message,
                               style:Theme.of(context).textTheme.headlineSmall),
                             Text("Ereny Gamel",
                               style:Theme.of(context).textTheme.headlineLarge,
@@ -64,7 +64,7 @@ class _HomeTabState extends State<HomeTab> {
                       ],
                     ),
                   ),
-                  CustomTabBar(categories: CategoryModel.categoriesWithAll,
+                  CustomTabBar(categories: CategoryModel.getCategoriesWithAll(context),
                     selectedBgColor: ColorsManager.whiteBlue,
                     selectedFgColor: ColorsManager.black,
                     unselectedBgColor: Colors.transparent,

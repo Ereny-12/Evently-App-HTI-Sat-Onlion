@@ -39,7 +39,7 @@ class _CustomTabBarState extends State<CustomTabBar> {
                 selectedFgColor: widget.selectedFgColor,
                 unselectedBgColor: widget.unselectedBgColor,
                 unselectedFgColor: widget.unselectedFgColor,
-                isSelected: selectIndex == CategoryModel.categoriesWithAll.indexOf(category) ,)
+                isSelected: selectIndex == CategoryModel.getCategoriesWithAll(context).indexOf(category) ,)
           ).toList()  ),
     );
   }

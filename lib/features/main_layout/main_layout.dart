@@ -6,7 +6,9 @@ import 'package:evently_app/features/main_layout/map/maps.dart';
 import 'package:evently_app/features/main_layout/profile/profile.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../l10n/app_localizations.dart';
+// import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
@@ -45,11 +47,11 @@ class _MainLayoutState extends State<MainLayout> {
         items: [
           BottomNavigationBarItem(
             icon:Icon(selectedIndexTab == 0 ?Icons.home_filled:
-            Icons.home_outlined) ,label:AppLocalizations.of(context)!.home ,
+            Icons.home_outlined) ,label:AppLocalizations.of(context)!.home  ,
           ),
           BottomNavigationBarItem(
             icon:Icon(selectedIndexTab == 1 ? Icons.location_on:
-            Icons.location_on_outlined) ,label:AppLocalizations.of(context)!.map,
+            Icons.location_on_outlined) ,label:AppLocalizations.of(context)!.map ,
           ),
           BottomNavigationBarItem(
             icon:Icon(selectedIndexTab == 2 ? Icons.favorite:
@@ -57,7 +59,7 @@ class _MainLayoutState extends State<MainLayout> {
           ),
           BottomNavigationBarItem(
             icon:Icon(selectedIndexTab == 3 ?Icons.person:
-            Icons.person_2_outlined) ,label:AppLocalizations.of(context)!.profile ,
+            Icons.person_2_outlined) ,label:AppLocalizations.of(context)!.profile,
           ),
         ],
       ),

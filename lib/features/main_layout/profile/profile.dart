@@ -1,16 +1,21 @@
 import 'package:evently_app/core/recourcese/assets_manager.dart';
 import 'package:evently_app/core/recourcese/colors_manager.dart';
 import 'package:evently_app/features/main_layout/profile/build_drop_down.dart';
+import 'package:evently_app/providers/config_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+
+import '../../../l10n/app_localizations.dart';
 
 class Profile extends StatelessWidget {
   const Profile({super.key});
 
   @override
   Widget build(BuildContext context) {
+      var configProvider = Provider.of<ConfigProvider>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -50,13 +55,26 @@ class Profile extends StatelessWidget {
           ),
         ),
         SizedBox(height: 24.h,),
-         BuildDropDown(label:AppLocalizations.of(context)!.theme ,
+         BuildDropDown(
+           onChange: (newTheme){
+             configProvider.changeAppTheme(newTheme ==AppLocalizations.of(context)!.light?
+             ThemeMode.light : ThemeMode.dark);
+           },
+           label:AppLocalizations.of(context)!.theme  ,
            menuItems: [AppLocalizations.of(context)!.light,
              AppLocalizations.of(context)!.dark],
-           selectedItem:AppLocalizations.of(context)!.light ,),
+           selectedItem:configProvider.isDarkEnabled?AppLocalizations.of(context)!.dark :
+           AppLocalizations.of(context)!.light,),
         SizedBox(height: 16.h,),
-         BuildDropDown(label: "English",
-           menuItems: ["English","Arabic"],selectedItem: "english",),
+         BuildDropDown(
+           onChange :(newLang){
+            configProvider.changAppLang(newLang ==
+                "English"? "en" : "ar");
+           },
+           label: "Language",
+           menuItems: ["English","Arabic"],
+           selectedItem: configProvider.isEnglishEnabled?
+           "English" : "Arabic", ),
           SizedBox(height: 260,),
         Container(
           margin: EdgeInsets.symmetric(horizontal: 16),

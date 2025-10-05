@@ -5,10 +5,11 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/recourcese/colors_manager.dart';
 
 class BuildDropDown extends StatelessWidget {
-  const BuildDropDown({super.key, required this.label, required this.menuItems, this.selectedItem});
+  const BuildDropDown({super.key, required this.label, required this.menuItems, this.selectedItem, required this.onChange,});
   final String label;
   final List<String> menuItems;
-  final selectedItem;
+  final  selectedItem;
+  final void Function(String?) onChange;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +46,7 @@ class BuildDropDown extends StatelessWidget {
       child: Text(value),
       );
       }).toList(),
-      onChanged: (_) {},
+      onChanged: onChange,
       ),
       ],
       ),

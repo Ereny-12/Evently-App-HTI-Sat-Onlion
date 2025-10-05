@@ -6,10 +6,10 @@ import 'package:evently_app/core/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
+// import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../core/routes_manager.dart';
 import '../../../core/utiles.dart';
+import '../../../l10n/app_localizations.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -97,7 +97,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text( AppLocalizations.of(context)!.already_have_account,style:Theme.of(context).textTheme.titleSmall ,),
+                    Text(
+                     " ${AppLocalizations.of(context)!.already_have_account}?",style:Theme.of(context).textTheme.titleSmall ,),
                     CustomTextButton(onPress: (){
                       Navigator.pushReplacementNamed(context, RoutesManager.register);
                     }, text: AppLocalizations.of(context)!.create_account)
@@ -107,7 +108,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(height: 24.h,),
                 Row(
                   children: [
-                    Expanded(child: Divider(thickness: 1, color: ColorsManager.blue,indent: 42,endIndent: 16,)),
+                    Expanded(child: Divider(thickness: 1,
+                      color: ColorsManager.blue,indent: 42,endIndent: 16,)),
                     Text(AppLocalizations.of(context)!.or),
                     Expanded(child: Divider(thickness: 1, color: ColorsManager.blue,indent: 16,endIndent: 42,)),
                   ],
