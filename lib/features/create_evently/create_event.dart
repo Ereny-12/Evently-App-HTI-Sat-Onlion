@@ -70,7 +70,7 @@ class CreateEvent extends StatelessWidget {
                 SizedBox(height: 16.h,),
                 Row(
                   children: [
-                    Icon(Icons.date_range_outlined,color: ColorsManager.black,),
+                    Icon(Icons.date_range_outlined,color: Theme.of(context).textTheme.labelLarge?.color,),
                    SizedBox(width: 4,),
                     Text(AppLocalizations.of(context)!.event_date,
                       style: Theme.of(context).textTheme.labelLarge,),
@@ -85,7 +85,7 @@ class CreateEvent extends StatelessWidget {
                 SizedBox(height: 16.h,),
                 Row(
                   children: [
-                    Icon(Icons.access_time_outlined,color: ColorsManager.black,),
+                    Icon(Icons.access_time_outlined,color: Theme.of(context).textTheme.labelLarge?.color,),
                     SizedBox(width: 4,),
                     Text(AppLocalizations.of(context)!.event_time,
                       style: Theme.of(context).textTheme.labelLarge,),

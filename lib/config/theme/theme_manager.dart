@@ -100,6 +100,7 @@ class ThemeManager{
 
 
   static final ThemeData dark =ThemeData(
+    brightness: Brightness.dark,
     scaffoldBackgroundColor: ColorsManager.darkBlue,
     useMaterial3: false,
     primaryColor: ColorsManager.darkBlue,
@@ -180,7 +181,10 @@ class ThemeManager{
           color: ColorsManager.blue),
       titleMedium:  GoogleFonts.inter(fontSize: 14.sp,
           fontWeight: FontWeight.bold,
-          color: ColorsManager.black),
+          color: ColorsManager.ofWhite),
+      labelLarge: GoogleFonts.inter(fontSize: 16.sp,
+          fontWeight: FontWeight.w500,
+          color: ColorsManager.ofWhite),
       labelMedium: GoogleFonts.inter(fontSize: 20.sp,
           fontWeight: FontWeight.bold,
           color: ColorsManager.ofWhite),
